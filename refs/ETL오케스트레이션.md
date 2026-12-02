@@ -2,7 +2,7 @@
 
 > 이 파일은 `facts/ETL오케스트레이션.json`(사실표)에서 자동으로 만든다. 직접 고치지 않는다 — 고칠 것은 원장(비공개)과 사실표다. 설계: `docs/근거원장_설계.md`.
 
-사실표 갱신: 2026-12-02 · 출처 100개 · 현재 주장 443건 · 이력(대체됨) 10건 · 충돌 2건
+사실표 갱신: 2026-12-02 · 출처 116개 · 현재 주장 476건 · 이력(대체됨) 10건 · 충돌 2건
 
 **읽는 법.** 칸 = 선택지 × 평가 축의 보는 항목(`rubric/평가축.md`). 요약의 [c-…]는 주장 id이고, 주장 · 원문 인용 · 출처는 사실표에서 찾는다. 판정(상 · 중 · 하)은 없다 — ③④⑤가 이 칸으로 판정한다. 「판정 상한」은 칸의 가장 좋은 근거 등급으로 코드가 계산한 값이다(`rubric/평가축.md` 「근거 등급과 판정의 상한」). 〔미정〕 칸은 공개 자료에서 근거를 찾지 못한 칸이다.
 
@@ -16,6 +16,8 @@
 | Apache Airflow 직접 운영 | 24 / 32 | 8 | 0 | 19 | 2026-12-02 |
 | dbt | 25 / 32 | 7 | 0 | 12 | 2026-12-02 |
 | Cloud Composer | 21 / 32 | 11 | 0 | 12 | 2026-12-02 |
+| Apache Hop | 11 / 32 | 21 | 0 | 10 | 2026-12-02 |
+| Pentaho Data Integration | 7 / 32 | 25 | 0 | 6 | 2026-12-02 |
 
 ---
 
@@ -262,3 +264,85 @@ GCP 관리형 Apache Airflow(현 명칭 Managed Service for Apache Airflow) — 
 | AI 인프라 적합성 | 권한 전파 | 원격 MCP는 OAuth 2.0 + IAM으로 인증 · 인가하고 [c-eo-198], 도구 호출에는 MCP Tool User 역할이 필요하다 [c-eo-199]. IAM allow / deny 정책으로 주체 · 도구 이름 등별로 거를 수 있고 [c-eo-200], 에이전트용 별도 ID가 권장된다 [c-eo-201]. | [Use the Managed Service for Apache Airflow remote MCP server](https://docs.cloud.google.com/composer/docs/composer-2/use-composer-mcp) (A) | 1 · 2026-12-02 | 상 · 중 · 하 |
 | AI 인프라 적합성 | 실행 연계 | find_last_failed_dag_runs 같은 도구로 실패한 DAG 실행을 조회하고 [c-eo-203], 읽기 전용 도구는 mcp.tool.isReadOnly 속성으로 구분한다 [c-eo-202]. | [Use the Managed Service for Apache Airflow remote MCP server](https://docs.cloud.google.com/composer/docs/composer-2/use-composer-mcp) (A) | 1 · 2026-12-02 | 상 · 중 · 하 |
 | AI 인프라 적합성 | 연계 방식 | 원격 MCP 서버가 GA가 됐다 [c-eo-147]. 엔드포인트는 composer.{region}.rep.googleapis.com/mcp이고 전송은 Streamable HTTP다 [c-eo-197]. 이전에는 Preview였다. | [Use the Managed Service for Apache Airflow remote MCP server](https://docs.cloud.google.com/composer/docs/composer-2/use-composer-mcp) (A) | 2 · 2026-12-02 | 상 · 중 · 하 |
+
+---
+
+## Apache Hop
+
+오픈소스 ETL · 오케스트레이션 도구(Apache 재단). 직접 운영. 2026-12-02 추가 — 운영사 안(사례: 다른 AI 과제와의 도구 통일을 이유로 한 전환).
+
+| 축 | 보는 항목 | 현재 사실 (요약) | 대표 근거 | 출처 수 · 최근 사실 | 판정 상한 |
+|---|---|---|---|---|---|
+| 비용 | 초기 비용 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 비용 | 라이선스 · 구독 | Apache-2.0 라이선스 오픈소스다 [c-man-h03]. | [Download](https://hop.apache.org/download/) (A) | 1 · 2026-11-02 | 상 · 중 · 하 |
+| 비용 | 인프라 사용료 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 비용 | 운영 인력 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 비용 | 전환 비용 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 효과 | 기능 요구 | 워크플로에서 dbt Core 프로젝트를 run · build · test 등으로 실행하는 dbt 액션이 생겼다 [c-man-h07]. Spark 없이 Hop 엔진에서 Apache Iceberg 테이블을 읽고 쓰는 변환이 생겼다 [c-man-h09]. S3 버킷을 s3:// 파일 시스템으로 읽고 쓴다 [c-man-h20]. | [Virtual File Systems](https://hop.apache.org/manual/latest/vfs.html) (A) | 2 · 2026-12-02 | 상 · 중 · 하 |
+| 효과 | 비기능 요구 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 효과 | 이관 요구 | Kettle/PDI의 job은 Workflow로, transformation은 Pipeline으로 가져오는 공식 가져오기 기능이 있다 [c-man-h11]. Kettle/PDI 프로젝트를 명령줄 도구로 일괄 가져올 수 있다 [c-man-h12]. Hop은 PDI의 파일 · DB 저장소(EE 저장소 포함)를 버리고 Git 연동으로 바꿔, 저장소 기반 PDI 작업은 그대로 옮겨지지 않는다 [c-man-h13]. | [Import Kettle (PDI) Projects in Apache Hop](https://hop.apache.org/tech-manual/latest/hop-vs-kettle/import-kettle-projects.html) (A) | 2 · 2026-12-02 | 상 · 중 · 하 |
+| 효율 | 관리할 구성요소 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 효율 | 운영 방식 | 같은 파이프라인을 Hop 로컬 엔진이나 Beam 위 Spark · Flink · Dataflow에서 돌릴 수 있다 [c-man-h14]. 스케줄러가 짧게 사는 컨테이너로 파이프라인 하나를 돌리고 끝내는 방식으로도 운영할 수 있다 [c-man-h16]. | [Pipeline Run Configurations](https://hop.apache.org/manual/latest/pipeline/pipeline-run-configurations/pipeline-run-configurations.html) (A) | 2 · 2026-12-02 | 상 · 중 · 하 |
+| 효율 | 운영 체계 연결 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 효율 | 유지보수 부담 | Hop 2.20.0은 Java 21이 필요하다 [c-man-h02]. 취약점별 바이너리 패치는 없고 고쳐진 버전으로 올려야 한다 [c-man-h17]. 알려진 취약점 CVE-2024-24683은 2.8.0에서 고쳐졌다 [c-man-h18]. | [Security Vulnerabilities](https://hop.apache.org/security) (A) | 2 · 2026-12-02 | 상 · 중 · 하 |
+| 효율 | 새 기술 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 동향 적합성 | 성숙도 | Apache Hop은 ASF 최상위 프로젝트(TLP)다(2022-01 발표) [c-man-h15]. 최신 릴리스는 Apache Hop 2.20.0(2026-11-02)이다 [c-man-h01]. | [Download](https://hop.apache.org/download/) (A) | 2 · 2026-11-02 | 상 · 중 · 하 |
+| 동향 적합성 | 커뮤니티 · 생태계 | 2.20은 기여자 30명(처음 기여 14명)이 이슈 578건을 닫은 역대 최대 릴리스다 [c-man-h04]. | [Apache Hop 2.20 is available!](https://hop.apache.org/blog/2026/11/hop-2.20.0/) (A) | 1 · 2026-11-01 | 상 · 중 · 하 |
+| 동향 적합성 | 종속성 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 동향 적합성 | 방향 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 커스터마이징 | 계정 · OU 배치 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 커스터마이징 | 네트워크 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 커스터마이징 | ID · 권한 | AWS Secrets Manager에서 변수를 읽는 리졸버가 생겼다 [c-man-h10]. | [Apache Hop 2.20 is available!](https://hop.apache.org/blog/2026/11/hop-2.20.0/) (A) | 1 · 2026-11-01 | 상 · 중 · 하 |
+| 커스터마이징 | 가드레일 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 커스터마이징 | 태깅 · 로깅 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 데이터 정책 | 분류 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 데이터 정책 | 접근 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 데이터 정책 | 반출 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 데이터 정책 | 보존 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 데이터 정책 | 리니지 | OpenLineage 플러그인(마켓플레이스)이 실행 · 파일 · 컬럼 단위 리니지를 내보낸다 [c-man-h08]. 실행 정보를 Neo4j · Amazon Neptune 같은 그래프 DB에 남길 수 있다 [c-man-h19]. | [Execution Information Location](https://hop.apache.org/manual/latest/metadata-types/execution-information-location.html) (A) | 2 · 2026-12-02 | 상 · 중 · 하 |
+| AI 인프라 적합성 | 데이터 제공 경로 | 문서를 청크로 나누고 임베딩으로 바꿔 파이프라인 값으로 흘려보내는 변환이 생겼다 [c-man-h06]. | [Apache Hop 2.20 is available!](https://hop.apache.org/blog/2026/11/hop-2.20.0/) (A) | 1 · 2026-11-01 | 상 · 중 · 하 |
+| AI 인프라 적합성 | 메타데이터 노출 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| AI 인프라 적합성 | 권한 전파 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| AI 인프라 적합성 | 실행 연계 | 2.20에 AI Provider 메타데이터(채팅 · 임베딩 · 리랭커 모델)를 쓰는 선택형 AI 구성요소가 들어왔다 [c-man-h05]. | [Apache Hop 2.20 is available!](https://hop.apache.org/blog/2026/11/hop-2.20.0/) (A) | 1 · 2026-11-01 | 상 · 중 · 하 |
+| AI 인프라 적합성 | 연계 방식 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+
+---
+
+## Pentaho Data Integration
+
+ETL 도구(Hitachi Vantara). 사례의 현재 도구. 2026-12-02 추가 — 유지 · 전환 판단의 기준선.
+
+| 축 | 보는 항목 | 현재 사실 (요약) | 대표 근거 | 출처 수 · 최근 사실 | 판정 상한 |
+|---|---|---|---|---|---|
+| 비용 | 초기 비용 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 비용 | 라이선스 · 구독 | 무료판(Developer/Community Edition)은 운영 환경에서 쓸 수 없는 비운영 전용이다 [c-man-p04]. 유료판은 등급별 라이선스이고 사용량 기반 가격도 있다 [c-man-p07]. Community Edition 사용자의 저가 유료판 이전을 위해 PDI Starter 팩을 내놓았다 [c-man-p03]. | [Statement of Direction](https://pentaho.com/statement-of-direction/) (A) | 3 · 2026-12-02 | 상 · 중 · 하 |
+| 비용 | 인프라 사용료 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 비용 | 운영 인력 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 비용 | 전환 비용 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 효과 | 기능 요구 | 무료판은 배치 적재만 되고 스트리밍 · 로그 기반 CDC는 유료판 기능이다 [c-man-p06]. | [Pentaho Developer Edition vs. Enterprise Edition Comparison Guide (2025)](https://pentaho.com/wp-content/uploads/2025/04/DE-vs-EE-Comparison-2025.pdf) (A) | 1 · 2025-04-01 | 상 · 중 · 하 |
+| 효과 | 비기능 요구 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 효과 | 이관 요구 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 효율 | 관리할 구성요소 | 11.0에서 Karaf/OSGi를 빼고 빅데이터 기능을 플러그인으로 나눴다 [c-man-p11]. | [Release Notes 11.0](https://docs.pentaho.com/whats-new/release-notes-11.0) (A) | 1 · 2026-12-02 | 상 · 중 · 하 |
+| 효율 | 운영 방식 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 효율 | 운영 체계 연결 | 11.0에 OpenTelemetry 기반 관측(로그 · 트레이스 · 지표)이 들어왔다 [c-man-p08]. | [Release Notes 11.0](https://docs.pentaho.com/whats-new/release-notes-11.0) (A) | 1 · 2026-12-02 | 상 · 중 · 하 |
+| 효율 | 유지보수 부담 | 무료판은 공식 지원이 없고 커뮤니티에 기댄다 [c-man-p05]. 10.2.0.6 이전 버전(9.3.x · 8.3.x 포함)에 원격 코드 실행 취약점 CVE-2025-11158(CVSS 9.1)이 있고, 10.2.0.4 이전 버전(9.3 · 8.3 포함)의 CDE 플러그인에 역직렬화 취약점 CVE-2025-9121(CVSS 8.8)이 있다 [c-man-p12][c-man-p13]. 11.0이 Java 21 · Tomcat 10을 지원한다 [c-man-p10]. | [Release Notes 11.0](https://docs.pentaho.com/whats-new/release-notes-11.0) (A) | 4 · 2026-12-02 | 상 · 중 · 하 |
+| 효율 | 새 기술 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 동향 적합성 | 성숙도 | 11.0이 장기 지원(LTS) 릴리스다 [c-man-p01]. 앞으로 모든 버전을 장기 지원 릴리스로 낸다 [c-man-p02]. | [Release Notes 11.0](https://docs.pentaho.com/whats-new/release-notes-11.0) (A) | 2 · 2026-12-02 | 상 · 중 · 하 |
+| 동향 적합성 | 커뮤니티 · 생태계 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 동향 적합성 | 종속성 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 동향 적합성 | 방향 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 커스터마이징 | 계정 · OU 배치 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 커스터마이징 | 네트워크 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 커스터마이징 | ID · 권한 | 11.0 서버가 OIDC / OAuth 2.0을 기본 지원한다 [c-man-p09]. | [Release Notes 11.0](https://docs.pentaho.com/whats-new/release-notes-11.0) (A) | 1 · 2026-12-02 | 상 · 중 · 하 |
+| 커스터마이징 | 가드레일 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 커스터마이징 | 태깅 · 로깅 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 데이터 정책 | 분류 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 데이터 정책 | 접근 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 데이터 정책 | 반출 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 데이터 정책 | 보존 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| 데이터 정책 | 리니지 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| AI 인프라 적합성 | 데이터 제공 경로 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| AI 인프라 적합성 | 메타데이터 노출 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| AI 인프라 적합성 | 권한 전파 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| AI 인프라 적합성 | 실행 연계 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |
+| AI 인프라 적합성 | 연계 방식 | 〔미정〕 — 공개 자료에서 근거를 찾지 못함 | — | 0 | 〔미정〕 |

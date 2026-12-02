@@ -49,6 +49,16 @@
           "Cloud Composer",
           "Managed Service for Apache Airflow",
           "Composer 3"
+        ],
+        "Apache Hop": [
+          "Apache Hop",
+          "Hop Orchestration Platform"
+        ],
+        "Pentaho Data Integration": [
+          "Pentaho",
+          "Pentaho Data Integration",
+          "PDI",
+          "Kettle"
         ]
       }
     },

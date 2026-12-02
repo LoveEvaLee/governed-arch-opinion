@@ -123,6 +123,18 @@ fi
 # 5. 큐 노트 (URL 확인 · 자료 PDF 다운로드 포함) · 6. Zotero 그룹 등록 · 7. 월요일 요약 메일
 echo "[3/5] 큐 노트" >> "$LOG"
 python3 "$SCRIPTS/render_queue.py" "$TODAY" >> "$LOG" 2>&1
+# 큐 노트 다음 — 원문 대조 검수(큐레이터와 다른 호출) → 코드 규칙으로 자동 승인 · 유경 확인 · 자동 보류.
+# 검수가 실패해도 큐 노트는 남고, 그날 후보는 전부 '유경 확인'이 된다(안전한 쪽).
+echo "[3.5/5] 원문 대조 검수 · 분류" >> "$LOG"
+python3 "$SCRIPTS/review_fetch.py" "$TODAY" >> "$LOG" 2>&1 || echo "[!] 원문 받기 실패 — 전부 유경 확인으로" >> "$LOG"
+bash "$SCRIPTS/review.sh" "$TODAY" >> "$LOG" 2>&1
+python3 "$SCRIPTS/triage.py" "$TODAY" >> "$LOG" 2>&1 || echo "[!] 분류 실패 — 큐 노트 체크 줄은 그대로" >> "$LOG"
+# 승인 후보 → 원장(주장 추출 · 규칙 판정) → 바뀐 칸 요약 제안. 사실표 · refs 반영은 맥 승인함에서 유경 승인 뒤(VM은 공개 저장소를 쓰지 않는다)
+echo "[3.7/5] 원장 반영 · 바뀐 칸 제안" >> "$LOG"
+python3 "$SCRIPTS/ledger_daily.py" prep "$TODAY" >> "$LOG" 2>&1 || echo "[!] 원장 prep 실패" >> "$LOG"
+bash "$SCRIPTS/extract.sh" "$TODAY" >> "$LOG" 2>&1
+python3 "$SCRIPTS/ledger_daily.py" ingest "$TODAY" >> "$LOG" 2>&1 || echo "[!] 원장 ingest 실패 — 추출 결과는 남아 다음 실행에서 다시" >> "$LOG"
+bash "$SCRIPTS/summarize.sh" >> "$LOG" 2>&1
 echo "[4/5] Zotero 그룹 등록(자료 후보)" >> "$LOG"
 python3 "$SCRIPTS/register_zotero.py" >> "$LOG" 2>&1 || echo "[!] Zotero 등록 실패 — 다음 실행에서 재시도" >> "$LOG"
 echo "[5/5] 주간 메일(월요일만)" >> "$LOG"
